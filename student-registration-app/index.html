@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A simple, browser-based student registration and management dashboard.">
+  <title>Student Management | Northstar Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Northstar Academy dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3 37 12.5v15L20 37 3 27.5v-15L20 3Z" fill="currentColor"/><path d="m20 10 2.8 7.2L30 20l-7.2 2.8L20 30l-2.8-7.2L10 20l7.2-2.8L20 10Z" fill="#fff"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Northstar</strong><small>ACADEMY</small></span>
+      </a>
+
+      <span class="nav-label">WORKSPACE</span>
+      <nav class="primary-nav">
+        <a class="nav-link is-active" href="#dashboard" data-nav="dashboard">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg> Dashboard
+        </a>
+        <a class="nav-link" href="#students" data-nav="students">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Students
+        </a>
+        <a class="nav-link" href="#register" data-nav="register">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Register student
+        </a>
+      </nav>
+
+      <span class="nav-label nav-label-lower">INFORMATION</span>
+      <nav class="secondary-nav">
+        <button class="nav-link nav-button" type="button" data-open-dialog="about-dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> About project
+        </button>
+        <button class="nav-link nav-button" type="button" data-open-dialog="settings-dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(.96)"/></svg> Application info
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <span class="storage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+          </span>
+          <div><strong>Local storage</strong><small>Your data stays in this browser</small></div>
+          <span class="status-dot" aria-label="Available"></span>
+        </div>
+        <div class="profile">
+          <span class="profile-avatar" aria-hidden="true">NA</span>
+          <span class="profile-copy"><strong>Academy Admin</strong><small>Administrator</small></span>
+          <span class="profile-more" aria-hidden="true">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-scrim" data-close-menu></div>
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="date-display" id="current-date"></span>
+          <span class="top-avatar" aria-label="Academy Admin">A</span>
+        </div>
+      </header>
+
+      <div class="page-content" id="dashboard">
+        <section class="welcome-row" aria-labelledby="page-title">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> ACADEMIC OVERVIEW</span>
+            <h1 id="page-title">Good morning, Admin <span aria-hidden="true">✦</span></h1>
+            <p class="welcome-copy">Here’s what’s happening at your academy today.</p>
+          </div>
+          <button class="button button-primary" type="button" data-scroll-register>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Register student
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Student registration statistics">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon blue">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span></div>
+            <div class="stat-value" id="total-students">0</div>
+            <div class="stat-foot"><span class="stat-foot-icon">↗</span> All registered records</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Departments</span><span class="stat-icon violet">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M9 21V9h6v12M8 8h.01M16 8h.01M8 12h.01M16 12h.01"/></svg>
+            </span></div>
+            <div class="stat-value" id="total-departments">0</div>
+            <div class="stat-foot">Represented in your directory</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">New registrations</span><span class="stat-icon amber">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M12 15v4M10 17h4"/></svg>
+            </span></div>
+            <div class="stat-value" id="new-registrations">0</div>
+            <div class="stat-foot" id="registration-month">Registered this month</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-label">Active students</span><span class="stat-icon green">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>
+            </span></div>
+            <div class="stat-value" id="active-students">0</div>
+            <div class="stat-foot">Currently marked active</div>
+          </article>
+        </section>
+
+        <section class="panel directory-panel" id="students" aria-labelledby="directory-title">
+          <div class="panel-heading">
+            <div><span class="eyebrow">YOUR ACADEMY</span><h2 id="directory-title">Student directory</h2><p>Manage and keep track of your enrolled students.</p></div>
+            <button class="button button-outline" type="button" data-scroll-register>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Add student
+            </button>
+          </div>
+          <div class="filter-bar">
+            <label class="search-field">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <span class="visually-hidden">Search by name, email or student ID</span>
+              <input id="student-search" type="search" placeholder="Search students..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="select-wrap"><span class="visually-hidden">Filter by department</span>
+              <select id="department-filter"><option value="">All departments</option></select>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+            </label>
+            <label class="select-wrap"><span class="visually-hidden">Filter by status</span>
+              <select id="status-filter"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+            </label>
+            <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+          </div>
+          <div class="table-wrap" id="table-wrap">
+            <table>
+              <thead><tr>
+                <th scope="col">STUDENT NAME</th><th scope="col">STUDENT ID</th><th scope="col">EMAIL</th>
+                <th scope="col">PHONE</th><th scope="col">DEPARTMENT</th><th scope="col">GENDER</th>
+                <th scope="col">REGISTRATION DATE</th><th scope="col">STATUS</th><th scope="col">ACTIONS</th>
+              </tr></thead>
+              <tbody id="student-table-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 120 100"><path d="M18 28 60 8l42 20v49L60 97 18 77V28Z" fill="#eaf1ff"/><path d="m34 42 26-13 26 13v29L60 84 34 71V42Z" fill="#fff" stroke="#cddaff" stroke-width="2"/><circle cx="51" cy="53" r="5" fill="#7c9df5"/><circle cx="69" cy="53" r="5" fill="#7c9df5"/><path d="M48 66c4 5 20 5 24 0" fill="none" stroke="#7c9df5" stroke-width="3" stroke-linecap="round"/><circle cx="93" cy="22" r="9" fill="#dbe7ff"/><path d="M93 18v8M89 22h8" stroke="#6789ea" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <h3 id="empty-title">Your directory is ready</h3>
+            <p id="empty-copy">Add your first student to start building your academy directory.</p>
+            <button class="button button-primary" type="button" data-scroll-register>Register your first student</button>
+          </div>
+          <div class="table-footer" id="table-footer"><span id="results-count">Showing 0 students</span><span class="footer-note">Student records are stored in this browser</span></div>
+        </section>
+
+        <section class="panel form-panel" id="register" aria-labelledby="form-title">
+          <div class="panel-heading form-heading">
+            <div><span class="eyebrow">STUDENT INTAKE</span><h2 id="form-title">Register a student</h2><p>Enter student details below to add them to your directory.</p></div>
+            <span class="required-note"><span>*</span> Required fields</span>
+          </div>
+          <form id="student-form" novalidate>
+            <div class="form-grid">
+              <label class="form-field"><span>Student ID</span><input id="student-id" type="text" readonly aria-describedby="student-id-hint"><small id="student-id-hint">Automatically assigned</small></label>
+              <label class="form-field"><span>Full name <b>*</b></span><input id="full-name" name="fullName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required minlength="2" maxlength="80"><small class="field-error" id="full-name-error"></small></label>
+              <label class="form-field"><span>Email address <b>*</b></span><input id="email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required maxlength="254"><small class="field-error" id="email-error"></small></label>
+              <label class="form-field"><span>Phone number <b>*</b></span><input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" required maxlength="25"><small class="field-error" id="phone-error"></small></label>
+              <label class="form-field"><span>Gender <b>*</b></span><span class="input-select"><select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></span><small class="field-error" id="gender-error"></small></label>
+              <label class="form-field"><span>Department <b>*</b></span><span class="input-select"><select id="department" name="department" required><option value="">Select department</option><option>Computer Science</option><option>Information Technology</option><option>Software Engineering</option><option>Accounting</option><option>Management</option><option>Business Administration</option><option>Other</option></select></span><small class="field-error" id="department-error"></small></label>
+              <label class="form-field"><span>Registration date <b>*</b></span><input id="registration-date" name="registrationDate" type="date" required><small class="field-error" id="registration-date-error"></small></label>
+              <label class="form-field"><span>Student status <b>*</b></span><span class="input-select"><select id="student-status" name="status" required><option value="Active">Active</option><option value="Inactive">Inactive</option></select></span><small class="field-error" id="student-status-error"></small></label>
+            </div>
+            <div class="form-actions">
+              <button class="button button-quiet" id="cancel-edit" type="button" hidden>Cancel edit</button>
+              <button class="button button-primary" id="submit-student" type="submit">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Save student</span>
+              </button>
+            </div>
+          </form>
+        </section>
+        <footer class="page-footer"><span>© <span id="footer-year"></span> Northstar Academy</span><span>Student Management · Browser-based demo</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="app-dialog details-dialog" id="details-dialog" aria-labelledby="details-title">
+    <div class="dialog-heading"><div><span class="eyebrow">STUDENT PROFILE</span><h2 id="details-title">Student details</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close student details" data-close-dialog><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    <div class="details-content" id="details-content"></div>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Close</button></div>
+  </dialog>
+
+  <dialog class="app-dialog confirm-dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <span class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/></svg></span>
+    <h2 id="delete-title">Delete this student?</h2>
+    <p id="delete-copy"></p>
+    <p class="warning-copy">This permanently removes the record from this browser’s local storage.</p>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Keep student</button><button class="button button-danger" id="confirm-delete" type="button">Delete student</button></div>
+  </dialog>
+
+  <dialog class="app-dialog info-dialog" id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-heading"><div><span class="eyebrow">ABOUT THIS DEMO</span><h2 id="about-title">Built for learning</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close about project" data-close-dialog><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    <p>This student management dashboard demonstrates how HTML, CSS, vanilla JavaScript, and browser LocalStorage work together to create a responsive, interactive application.</p>
+    <div class="info-chips"><span>HTML5</span><span>CSS3</span><span>Vanilla JavaScript</span><span>LocalStorage</span></div>
+    <p class="warning-copy">This is a learning demo. LocalStorage is not a secure production database and is only available in this browser.</p>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Close</button></div>
+  </dialog>
+
+  <dialog class="app-dialog info-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><span class="eyebrow">APPLICATION INFO</span><h2 id="settings-title">Your data & privacy</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close application info" data-close-dialog><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    <p>Records are saved under the <code>studentManagementData</code> key in your browser’s LocalStorage. They remain on this device and are not sent to a server.</p>
+    <div class="settings-row"><span>Storage status</span><strong><span class="status-dot"></span> Available in this browser</strong></div>
+    <div class="settings-row"><span>Records saved</span><strong id="settings-record-count">0</strong></div>
+    <p class="warning-copy">Clearing browser data or switching browsers may remove access to these records. Do not store sensitive real student information in this demo.</p>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Close</button></div>
+  </dialog>
+</body>
+</html>
